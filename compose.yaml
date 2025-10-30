@@ -1,0 +1,19 @@
+services:
+  ros:
+    container_name: tams_ur5
+    build:
+      context: .
+    environment:
+      - DISPLAY=$DISPLAY
+      # - ROS_DOMAIN_ID=1
+      - WAYLAND_DISPLAY=$WAYLAND_DISPLAY
+      - $HOME/.Xauthority:/root/.Xauthority:r
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ../tams_ws:/ros_ws:z
+    network_mode: host
+    cap_add: 
+      - NET_ADMIN 
+    stdin_open: true
+    tty: true
+    privileged: true
